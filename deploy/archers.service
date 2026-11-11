@@ -1,0 +1,17 @@
+[Unit]
+Description=Archers.io 3D Multiplayer Server (game.pennyseed.app/archers)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/projects/games/archers
+Environment=NODE_ENV=production
+Environment=PORT=8201
+ExecStart=/usr/bin/env node dist-server/server/index.js
+Restart=always
+RestartSec=2
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

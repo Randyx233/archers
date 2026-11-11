@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#edf1f6" />
+  <title>弓箭手大作战 3D · Arrow.io</title>
+  <link rel="stylesheet" href="/client/style.css" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <canvas id="overlay"></canvas>
+  <div id="floaters"></div>
+
+  <!-- HUD (Arrow.io Classic Layout) -->
+  <div id="hud" class="hidden">
+    <!-- Top Left: Radar Minimap & Kill Feed -->
+    <div id="leftBox">
+      <canvas id="minimap" width="136" height="136"></canvas>
+      <div id="feed"></div>
+    </div>
+
+    <!-- Top Center: Classic [LV X] + Cyan XP Bar -->
+    <div id="topCenter">
+      <div id="xpRow">
+        <div id="lvl">LV 1</div>
+        <div class="xpFrame"><i id="xpBar"></i><span id="xpText">EXP 0 / 26</span></div>
+      </div>
+      <div id="bossBar" class="hidden">
+        <b>👹 世界 Boss</b>
+        <div class="bar boss"><i id="bossHp"></i></div>
+      </div>
+      <div id="bossTimer" class="hidden"></div>
+    </div>
+
+    <!-- Top Right: Classic Dark Leaderboard with Score -->
+    <div id="rightBox">
+      <div id="leaderboard"></div>
+    </div>
+
+    <div id="skillBar"></div>
+    <div id="cards"></div>
+    <div id="info"><span id="ping">-- ms</span> · <span id="fps">-- fps</span> · <span id="online">👤 真人 1 · 🤖 电脑 0</span></div>
+    <div id="banner"></div>
+    <div id="hintAuto" class="hidden">自动射击 开 (空格切换)</div>
+  </div>
+
+  <div id="touch" class="hidden">
+    <div class="stick" id="stickMove"><i></i></div>
+    <div class="stick" id="stickAim"><i></i></div>
+  </div>
+
+  <!-- Death -->
+  <div id="death" class="overlay hidden">
+    <div class="panel">
+      <h2>你被 <span id="killer">?</span> 击败了</h2>
+      <p>重生后保留 <b id="kept">1</b> 级和前序技能</p>
+      <button id="respawnBtn" class="btn">立即重生 (Enter)</button>
+    </div>
+  </div>
+
+  <!-- Start -->
+  <div id="start" class="overlay">
+    <div class="panel big">
+      <h1>弓箭手<em>大作战</em></h1>
+      <p class="sub">吃蓝钻升级 · 24种技能叠加 · 草丛隐身 · 多人乱斗</p>
+      <input id="nameInput" maxlength="14" placeholder="输入你的昵称" autocomplete="off" />
+      <div id="colors"></div>
+      <button id="playBtn" class="btn big">开始战斗</button>
+      <div id="status" class="sub"></div>
+      <ul class="help">
+        <li><b>WASD</b> 移动　<b>鼠标</b> 瞄准　<b>左键/空格</b> 射箭　<b>1/2/3</b> 选技能</li>
+        <li>💎 空地吃<b>蓝钻水晶</b>或打怪均可升级　🌿 走进<b>方格草丛</b>隐身</li>
+        <li>📱 手机：左摇杆移动，右摇杆瞄准并射击</li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="module" src="/client/main.ts"></script>
+</body>
+</html>

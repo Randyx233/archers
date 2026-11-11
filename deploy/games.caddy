@@ -1,0 +1,10 @@
+game.pennyseed.app {
+    tls /etc/caddy/certs/pennyseed.crt /etc/caddy/certs/pennyseed.key
+    encode gzip zstd
+    import /etc/caddy/games/*.caddy
+    handle {
+        root * /home/ubuntu/projects/games/portal
+        try_files {path} /index.html
+        file_server
+    }
+}
